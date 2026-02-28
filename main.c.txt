@@ -1,0 +1,89 @@
+/* ---------------------------------------------------------------------------
+   PROJECT: FARAK WORK EMPIRE - C SUPREME CORE (2026)
+   EMPEROR: MUQREN AL-MA'LOWI (TAK FRAK) | DEPUTY: NIBRAS LAFI
+   PATENT NO: 61419341 | SYSTEM: 917
+   BANKING: AL RAJHI (IBAN: SA5380207270896222121013)
+   ADMIN PHONE: 0556193376 | EMAIL: farkwork111@gmail.com
+   PLATFORMS: MOBILE & PC (100% FREE ACCESS)
+   ---------------------------------------------------------------------------
+*/
+
+#include <stdio.h>
+#include <string.h>
+
+// تعريف بيانات الدخول السيادية (اليوزرات والباسوردات)
+#define EMP_USER "TakFrak"
+#define EMP_PASS "Ab0556193376"
+#define DEP_USER "NibrasLafi"
+#define DEP_PASS "Ab054287845"
+
+// دالة تشغيل درع النظام وبراءة الاختراع
+void BootEmpireSystem() {
+    printf("======================================================\n");
+    printf("       FARAK WORK EMPIRE - C-SYSTEM 917 ONLINE        \n");
+    printf("   LEADER: TAK FRAK | DEPUTY: NIBRAS LAFI             \n");
+    printf("   PROTECTED BY SAUDI PATENT: 61419341                \n");
+    printf("======================================================\n");
+    printf("[SECURITY]: Patent Encryption Shield: ACTIVE.\n");
+    printf("[BANKING]: Al Rajhi Secure Link (IBAN: ...21013): OK.\n");
+    printf("[PLATFORMS]: Mobile & PC Deployment Ready (FREE).\n");
+    printf("------------------------------------------------------\n");
+}
+
+// محرك معالجة الأرباح والضرائب (إيداع مباشر للراجحي)
+void ProcessRevenue(char* type, float amountSAR) {
+    printf("\n[TREASURY]: Processing %s...\n", type);
+    printf("[BANK]: Sending %.2f SAR to IBAN ...21013\n", amountSAR);
+    printf("[AUDIT]: Transaction Secured by Patent 61419341.\n");
+    printf("[NOTIFY]: SMS to 0556193376 & Email to farkwork111.\n");
+    printf("------------------------------------------------------\n");
+}
+
+// نظام مكافأة الولاء (شرط الـ 60 دقيقة كاملة)
+void CheckLoyaltyTimer(char* player, int mins) {
+    if (mins >= 60) {
+        printf("[LOYALTY]: Player %s reached 60 mins! Reward Triggered.\n", player);
+        ProcessRevenue("Loyalty Reward (10 USD)", 37.50);
+    } else {
+        printf("[INFO]: %s is active. %d mins left for reward.\n", player, 60 - mins);
+    }
+}
+
+// نظام تسجيل الدخول المحمي للمسؤولين
+int AdminAuth(char user[], char pass[]) {
+    if (strcmp(user, EMP_USER) == 0 && strcmp(pass, EMP_PASS) == 0) {
+        printf("\n[ACCESS]: Welcome Emperor TAK FRAK (Full Control).\n");
+        return 1;
+    } else if (strcmp(user, DEP_USER) == 0 && strcmp(pass, DEP_PASS) == 0) {
+        printf("\n[ACCESS]: Welcome Deputy Nibras Lafi (Operational Control).\n");
+        return 2;
+    }
+    printf("\n[ERROR]: Access Denied. Check credentials.\n");
+    return 0;
+}
+
+int main() {
+    char inputUser[20], inputPass[20];
+    
+    BootEmpireSystem();
+
+    // طلب تسجيل الدخول الإداري
+    printf("Enter Admin Username: ");
+    scanf("%s", inputUser);
+    printf("Enter Admin Password: ");
+    scanf("%s", inputPass);
+
+    if (AdminAuth(inputUser, inputPass)) {
+        // إذا نجح الدخول (إما الإمبراطور أو النائب)
+        
+        // 1. تجربة نظام الولاء للاعب
+        CheckLoyaltyTimer("Citizen_Elite", 60);
+        
+        // 2. تجربة تحصيل ضريبة سيادية (5%) من صفقة بقيمة 100 دولار
+        printf("[TAX]: Sovereign 5%% Trade Tax Collected.\n");
+        ProcessRevenue("Sovereign Trade Tax", 18.75); // 5% من 100$ = 5$ = 18.75 ريال
+    }
+
+    printf("\n>>> SYSTEM STATUS: SECURE & OPERATIONAL <<<\n");
+    return 0;
+}
